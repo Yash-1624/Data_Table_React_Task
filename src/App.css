@@ -1,38 +1,493 @@
-.App {
-  text-align: center;
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* CSS Variables for Theme */
+:root {
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --card-gradient: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  --hover-gradient: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 8px 25px rgba(0, 0, 0, 0.15);
+  --shadow-heavy: 0 15px 35px rgba(0, 0, 0, 0.2);
+  --border-radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Global Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--primary-gradient);
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
 }
 
-.App-link {
-  color: #61dafb;
+/* Animated Background Elements */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: float 20s ease-in-out infinite;
+  z-index: -1;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
   }
+
+  33% {
+    transform: translateY(-20px) rotate(1deg);
+  }
+
+  66% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+/* Main Container */
+div[style*="padding: 20px"] {
+  background: var(--card-gradient);
+  padding: 2.5rem !important;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-heavy);
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: var(--transition);
+  animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+div[style*="padding: 20px"]:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-heavy), 0 0 30px rgba(102, 126, 234, 0.3);
+}
+
+/* Decorative Elements */
+div[style*="padding: 20px"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--secondary-gradient);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+div[style*="padding: 20px"]::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 100px;
+  height: 100px;
+  background: var(--accent-gradient);
+  border-radius: 50%;
+  opacity: 0.1;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.2;
+  }
+}
+
+/* Heading Styles */
+h2 {
+  color: #2d3748;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from {
+    filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.3));
+  }
+
+  to {
+    filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.6));
+  }
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: var(--secondary-gradient);
+  border-radius: 2px;
+  animation: expand 2s ease-in-out infinite alternate;
+}
+
+@keyframes expand {
+  from {
+    width: 60px;
+  }
+
+  to {
+    width: 100px;
+  }
+}
+
+/* Controls Container */
+div[style*="padding: 20px"]>input,
+div[style*="padding: 20px"]>select {
+  padding: 1rem 1.25rem;
+  margin: 0.5rem;
+  border: 2px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.9);
+  transition: var(--transition);
+  outline: none;
+  box-shadow: var(--shadow-light);
+  position: relative;
+  color: #374151;
+}
+
+/* Input Focus Effects */
+div[style*="padding: 20px"]>input:focus,
+div[style*="padding: 20px"]>select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2), var(--shadow-medium);
+  background: #ffffff;
+  transform: translateY(-2px);
+  color: #1f2937;
+}
+
+/* Input Hover Effects */
+div[style*="padding: 20px"]>input:hover,
+div[style*="padding: 20px"]>select:hover {
+  border-color: #667eea;
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-1px);
+  color: #1f2937;
+  background: #ffffff;
+}
+
+/* Placeholder Styling */
+div[style*="padding: 20px"]>input::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+  opacity: 0.7;
+}
+
+/* Active Input State */
+div[style*="padding: 20px"]>input:not(:placeholder-shown) {
+  color: #1f2937;
+}
+
+/* Select Dropdown Styling */
+div[style*="padding: 20px"]>select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  appearance: none;
+}
+
+/* User List Styles */
+ul {
+  list-style: none;
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+/* Individual User Cards */
+li {
+  background: var(--card-gradient);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-light);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #2d3748;
+  animation: cardSlideIn 0.5s ease-out both;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Staggered Animation for List Items */
+li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+li:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+li:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+li:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+li:nth-child(n+6) {
+  animation-delay: 0.6s;
+}
+
+/* Card Hover Effects */
+li:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: var(--shadow-heavy);
+  border-color: #667eea;
+  background: var(--hover-gradient);
+}
+
+/* Card Accent Bar */
+li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent-gradient);
+  transform: scaleY(0);
+  transition: var(--transition);
+}
+
+li:hover::before {
+  transform: scaleY(1);
+}
+
+/* Age Badge Styling */
+li::after {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 8px;
+  height: 8px;
+  background: var(--secondary-gradient);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  div[style*="padding: 20px"] {
+    padding: 2rem !important;
+    max-width: 100%;
+  }
+
+  h2 {
+    font-size: 2.25rem;
+  }
+}
+
+/* Mobile Large */
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  div[style*="padding: 20px"] {
+    padding: 1.5rem !important;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  div[style*="padding: 20px"]>input,
+  div[style*="padding: 20px"]>select {
+    width: 100%;
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  ul {
+    gap: 0.75rem;
+  }
+
+  li {
+    padding: 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Medium */
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  div[style*="padding: 20px"] {
+    padding: 1rem !important;
+    border-radius: 10px;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+
+  div[style*="padding: 20px"]>input,
+  div[style*="padding: 20px"]>select {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  li {
+    padding: 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile Small */
+@media (max-width: 360px) {
+  div[style*="padding: 20px"] {
+    padding: 0.75rem !important;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  div[style*="padding: 20px"]>input,
+  div[style*="padding: 20px"]>select {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  li {
+    padding: 0.8rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-gradient: linear-gradient(145deg, #1f2937 0%, #111827 100%);
+    --hover-gradient: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+  }
+
+  div[style*="padding: 20px"] {
+    background: var(--card-gradient);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  h2 {
+    color: #f9fafb;
+  }
+
+  li {
+    background: rgba(55, 65, 81, 0.5);
+    color: #f9fafb;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  div[style*="padding: 20px"]>input,
+  div[style*="padding: 20px"]>select {
+    background: rgba(55, 65, 81, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #f9fafb;
+  }
+}
+
+/* High Performance Mode */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
